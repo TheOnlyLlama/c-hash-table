@@ -46,3 +46,24 @@ void insert(Hashtable *ht, const char *key, int value) {
     new->next = ht->table[index];
     ht->table[index] = new;
 }
+
+
+void delete(Hashtable *ht, const char *key) {
+    unsigned int index = hash(key, ht->table_size);
+    Node *current = ht->table[index];
+    Node *prev = NULL;
+
+    while (current != NULL) {
+        if (strcmp(current->key, key) == 0) {
+            if (prev == NULL) {
+                ht->table[index] = current->next;
+            } else {
+                prev->next = current->next;
+            }
+            free(current);
+            return;
+        }
+        prev = current;
+        current = current->next;
+    }
+}
