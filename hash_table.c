@@ -76,16 +76,33 @@ void delete(Hashtable *ht, const char *key) {
     }
 }
 
-char *lookup(Hashtable *ht, const char *key) { 
+int *lookup(Hashtable *ht, const char *key) { 
     // Calculate the index for the key using the hash function
     unsigned int index = hash(key, ht->table_size);
+    Node *current = ht->table[index];
 
-    while (ht->table[index] != NULL) {
+    while (current != NULL) {
         // If the key of the current node matches the key to be looked up, return the value of the current node.
-        if (strcmp(ht->table[index]->key, key) == 0) {
-            return ht->table[index]->value;
+        if (strcmp(current->key, key) == 0) {
+            return &current->value;
         }
-        ht->table[index] = ht->table[index]->next;
+        current = current->next;
     }
     return NULL;
+}
+
+void update(Hashtable *ht, const char *key, int new_value) { 
+    // Calculate the index for the key using the hash function
+    unsigned int index = hash(key, ht->table_size);
+    Node *current = ht->table[index];
+
+    while (current != NULL) {
+        // If the key of the current node matches the key to be looked up, update the value of the current node.
+        if (strcmp(current->key, key) == 0) {
+            current->value = new_value;
+            return;
+        }
+        current = current->next;
+    }
+    printf("Key not found in hashtable.\n");
 }

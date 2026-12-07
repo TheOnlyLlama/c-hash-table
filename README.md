@@ -14,7 +14,7 @@ Currently implemented:
 - [x] Table initialization
 - [x] Insert (C)
 - [x] Lookup (R)
-- [ ] Update (U)
+- [x] Update (U)
 - [x] Delete (D)
 - [ ] Free/Empty
 
@@ -25,7 +25,7 @@ Hashtable ht;
 init_ht(&ht, 10);
 insert(&ht, "name", 42);
 delete(&ht, "name");
-lookup(&ht, "name"); // Returns 42
+int *value = lookup(&ht, "name"); // Returns NULL
 ```
 
 ## Build
