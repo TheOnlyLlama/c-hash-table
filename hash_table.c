@@ -55,7 +55,6 @@ void insert(Hashtable *ht, const char *key, int value) {
     ht->table[index] = new;
 }
 
-
 void delete(Hashtable *ht, const char *key) {
     unsigned int index = hash(key, ht->table_size);
     Node *current = ht->table[index];
@@ -75,4 +74,18 @@ void delete(Hashtable *ht, const char *key) {
         prev = current;
         current = current->next;
     }
+}
+
+char *lookup(Hashtable *ht, const char *key) { 
+    // Calculate the index for the key using the hash function
+    unsigned int index = hash(key, ht->table_size);
+
+    while (ht->table[index] != NULL) {
+        // If the key of the current node matches the key to be looked up, return the value of the current node.
+        if (strcmp(ht->table[index]->key, key) == 0) {
+            return ht->table[index]->value;
+        }
+        ht->table[index] = ht->table[index]->next;
+    }
+    return NULL;
 }

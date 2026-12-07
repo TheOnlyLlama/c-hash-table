@@ -13,9 +13,9 @@ Currently implemented:
 - [x] Hashing function
 - [x] Table initialization
 - [x] Insert (C)
-- [ ] Lookup (R)
+- [x] Lookup (R)
 - [ ] Update (U)
-- [ ] Delete (D)
+- [x] Delete (D)
 - [ ] Free/Empty
 
 ## Usage
@@ -24,6 +24,8 @@ Currently implemented:
 Hashtable ht;
 init_ht(&ht, 10);
 insert(&ht, "name", 42);
+delete(&ht, "name");
+lookup(&ht, "name"); // Returns 42
 ```
 
 ## Build
