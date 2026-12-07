@@ -1,6 +1,6 @@
 # C Hash Table
 
-A hash table implementation in C built from scratch using malloc and my struggling brain cells
+A hash table implementation in C built from scratch using malloc and my struggling brain cells. Note: the test file was written by Claude code.
 
 ## Features
 - Hash function using character summation
