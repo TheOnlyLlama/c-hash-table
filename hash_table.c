@@ -106,3 +106,14 @@ void update(Hashtable *ht, const char *key, int new_value) {
     }
     printf("Key not found in hashtable.\n");
 }
+
+void free_ht(Hashtable *ht) {
+    for (int index = 0; index < ht->table_size; index++) {
+        Node *current = ht->table[index];
+        while (current != NULL) {
+            Node *temp = current;
+            current = current->next;
+            free(temp);
+        }
+    }
+}

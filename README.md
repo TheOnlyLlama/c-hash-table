@@ -16,7 +16,7 @@ Currently implemented:
 - [x] Lookup (R)
 - [x] Update (U)
 - [x] Delete (D)
-- [ ] Free/Empty
+- [x] Free/Empty
 
 ## Usage
 
@@ -26,6 +26,7 @@ init_ht(&ht, 10);
 insert(&ht, "name", 42);
 delete(&ht, "name");
 int *value = lookup(&ht, "name"); // Returns NULL
+free_ht(&ht);
 ```
 
 ## Build
