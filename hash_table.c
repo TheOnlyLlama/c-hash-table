@@ -41,6 +41,7 @@ void init_ht(Hashtable *ht, int table_size) {
 void insert(Hashtable *ht, const char *key, int value) {
     // Calculate the index for the key using the hash function
     unsigned int index = hash(key, ht->table_size);
+    Node *current = ht->table[index];
 
     // Allocate memory for a new node and check for successful allocation
     Node *new = malloc(sizeof(Node));
@@ -50,6 +51,15 @@ void insert(Hashtable *ht, const char *key, int value) {
     strcpy(new->key, key);
     new->value = value;
 
+    while (current != NULL) {
+        // If the key of the current node matches the key to be inserted, update the value of the current node and free the new node.
+        if (strcmp(current->key, key) == 0) {
+            current->value = value;
+            free(new);
+            return;
+        }
+        current = current->next;
+    }
     // Have the new node point to itself and then have the index point to the new node.
     new->next = ht->table[index];
     ht->table[index] = new;
@@ -116,4 +126,6 @@ void free_ht(Hashtable *ht) {
             free(temp);
         }
     }
+    free(ht->table);
+    ht->table = NULL;
 }
